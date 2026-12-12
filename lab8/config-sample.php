@@ -9,6 +9,6 @@ declare(strict_types=1);
 const DB_HOST = 'localhost';
 const DB_USER = 'root';
 const DB_PASSWORD = '';
-const DB_NAME = 'login_db';
+const DB_NAME = 'f1347198_login_db';
 const DB_CHARSET = 'utf8mb3';
 
