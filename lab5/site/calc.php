@@ -3,55 +3,51 @@
 $num1 = '';
 $num2 = '';
 $operator = '+';
-$result = null;
-$error = '';
+$result = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-	$rawNum1 = trim((string)($_POST['num1'] ?? ''));
-	$rawNum2 = trim((string)($_POST['num2'] ?? ''));
-	$rawOp = trim((string)($_POST['operator'] ?? '+'));
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $num1 = trim($_POST['num1'] ?? '');
+    $num2 = trim($_POST['num2'] ?? '');
+    $operator = trim(strip_tags($_POST['operator'] ?? '+'));
 
-	if (is_numeric($rawNum1) && is_numeric($rawNum2)) {
-		$num1 = (float)$rawNum1;
-		$num2 = (float)$rawNum2;
-		$operator = $rawOp;
+    if (is_numeric($num1) && is_numeric($num2)) {
+        $n1 = (float)$num1;
+        $n2 = (float)$num2;
 
-		switch ($operator) {
-			case '+':
-				$result = $num1 + $num2;
-				break;
-			case '-':
-				$result = $num1 - $num2;
-				break;
-			case '*':
-				$result = $num1 * $num2;
-				break;
-			case '/':
-				if ($num2 == 0) {
-					$error = 'Ошибка: деление на ноль невозможно!';
-				} else {
-					$result = $num1 / $num2;
-				}
-				break;
-			default:
-				$error = 'Ошибка: неизвестный оператор!';
-				break;
-		}
-	} else {
-		$error = 'Ошибка: введены некорректные числа!';
-	}
+        switch ($operator) {
+            case '+':
+                $result = "$n1 + $n2 = " . ($n1 + $n2);
+                break;
+            case '-':
+                $result = "$n1 - $n2 = " . ($n1 - $n2);
+                break;
+            case '*':
+                $result = "$n1 * $n2 = " . ($n1 * $n2);
+                break;
+            case '/':
+                if ($n2 == 0) {
+                    $result = 'Деление на ноль запрещено!';
+                } else {
+                    $result = "$n1 / $n2 = " . ($n1 / $n2);
+                }
+                break;
+            default:
+                $result = 'Неизвестный оператор! Используйте +, -, * или /';
+        }
+    } else {
+        $result = 'Введите числа!';
+    }
+}
+
+if ($result !== '') {
+    echo "<h3>Результат: $result</h3>";
 }
 ?>
-<?php if ($error !== ''): ?>
-	<p style="color: red; font-weight: bold;"><?=htmlspecialchars($error, ENT_QUOTES, 'UTF-8')?></p>
-<?php elseif ($result !== null): ?>
-	<p style="color: green; font-weight: bold;">Результат: <?=htmlspecialchars((string)$result, ENT_QUOTES, 'UTF-8')?></p>
-<?php endif; ?>
 
-<form action="<?=$_SERVER['REQUEST_URI']?>" method="POST">
+<form action="<?=htmlspecialchars($_SERVER['REQUEST_URI'])?>" method="POST">
   <label>Число 1:</label>
   <br>
-  <input name='num1' type='text' value='<?=htmlspecialchars((string)$num1, ENT_QUOTES, 'UTF-8')?>' required>
+  <input name='num1' type='number' step='any' required value="<?=htmlspecialchars($num1)?>">
   <br>
   <label>Оператор: </label>
   <br>
@@ -62,9 +58,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <option value='/' <?=$operator === '/' ? 'selected' : ''?>>/</option>
   </select>
   <br>
-  <label>Число 2: </label>
+  <label>Число 2:</label>
   <br>
-  <input name='num2' type='text' value='<?=htmlspecialchars((string)$num2, ENT_QUOTES, 'UTF-8')?>' required>
+  <input name='num2' type='number' step='any' required value="<?=htmlspecialchars($num2)?>">
   <br>
   <br>
   <input type='submit' value='Считать'>

@@ -2,64 +2,55 @@
 declare(strict_types=1);
 
 /**
- * Отрисовывает таблицу умножения
+ * Создаёт таблицу умножения.
  *
  * @param int $cols Количество столбцов
  * @param int $rows Количество строк
- * @param string $color Цвет первой строки и первого столбца
- * @return int Число вызовов функции
+ * @param string $color Цвет заголовочных ячеек
+ * @return int Количество вызовов функции
  */
-function getTable(int $cols = 10, int $rows = 10, string $color = '#ffff00'): int
+function drawTable(int $cols = 10, int $rows = 10, string $color = 'yellow'): int
 {
-	static $count = 0;
-	$count++;
+    static $count = 0;
+    $count++;
 
-	echo "<table>\n";
-	for ($r = 1; $r <= $rows; $r++) {
-		echo "\t<tr>\n";
-		for ($c = 1; $c <= $cols; $c++) {
-			$val = $r * $c;
-			if ($r === 1 || $c === 1) {
-				echo "\t\t<th style='background-color: " . htmlspecialchars($color, ENT_QUOTES, 'UTF-8') . "; font-weight: bold;'>$val</th>\n";
-			} else {
-				echo "\t\t<td>$val</td>\n";
-			}
-		}
-		echo "\t</tr>\n";
-	}
-	echo "</table>\n";
+    echo '<table>';
 
-	return $count;
+    for ($i = 1; $i <= $rows; $i++) {
+        echo '<tr>';
+
+        for ($j = 1; $j <= $cols; $j++) {
+            if ($i === 1 || $j === 1) {
+                echo '<th style="background-color: ' . htmlspecialchars($color) . ';">' . ($i * $j) . '</th>';
+            } else {
+                echo '<td>' . ($i * $j) . '</td>';
+            }
+        }
+
+        echo '</tr>';
+    }
+
+    echo '</table><br>';
+
+    return $count;
 }
 
 /**
- * Псевдоним для функции getTable
+ * Отрисовывает навигационное меню.
  *
- * @param int $cols Количество столбцов
- * @param int $rows Количество строк
- * @param string $color Цвет фона заголовков
- * @return int
- */
-function drawTable(int $cols = 10, int $rows = 10, string $color = '#ffff00'): int
-{
-	return getTable($cols, $rows, $color);
-}
-
-/**
- * Отрисовывает навигационное меню
- *
- * @param array<int, array{link: string, href: string}> $menu
- * @param bool $vertical
+ * @param array $menu Массив пунктов меню
+ * @param bool $vertical Способ отображения меню
  * @return void
  */
 function getMenu(array $menu, bool $vertical = true): void
 {
-	$class = $vertical ? 'menu' : 'menu horizontal';
-	echo "<ul class=\"$class\">\n";
-	foreach ($menu as $item) {
-		$link = htmlspecialchars($item['link'], ENT_QUOTES, 'UTF-8');
-		$href = htmlspecialchars($item['href'], ENT_QUOTES, 'UTF-8');
-		echo "\t<li><a href='$href'>$link</a></li>\n";
-	}
-	echo "</ul>\n";
+    $class = $vertical ? 'menu' : 'menu horizontal';
+
+    echo '<ul class="' . $class . '">';
+
+    foreach ($menu as $item) {
+        echo '<li><a href="' . htmlspecialchars($item['href']) . '">' . htmlspecialchars($item['link']) . '</a></li>';
+    }
+
+    echo '</ul>';
 }
