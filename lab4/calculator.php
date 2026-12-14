@@ -1,56 +1,4 @@
-<?php
-declare(strict_types=1);
-
-/*
-ЗАДАНИЕ 1
-- Проверьте, была ли корректно отправлена форма
-- Если она была отправлена, отфильтруйте полученные значения
-- В зависимости от оператора производите различные математические действия
-- В случае деления, проверьте, делитель на равенство с нулем (на ноль делить нельзя)
-- Сохраните полученный результат вычисления в переменной
-*/
-$num1 = '';
-$num2 = '';
-$operator = '+';
-$result = null;
-$error = '';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-	$rawNum1 = trim((string)($_POST['num1'] ?? ''));
-	$rawNum2 = trim((string)($_POST['num2'] ?? ''));
-	$rawOp = trim((string)($_POST['operator'] ?? '+'));
-
-	if (is_numeric($rawNum1) && is_numeric($rawNum2)) {
-		$num1 = (float)$rawNum1;
-		$num2 = (float)$rawNum2;
-		$operator = $rawOp;
-
-		switch ($operator) {
-			case '+':
-				$result = $num1 + $num2;
-				break;
-			case '-':
-				$result = $num1 - $num2;
-				break;
-			case '*':
-				$result = $num1 * $num2;
-				break;
-			case '/':
-				if ($num2 == 0) {
-					$error = 'Ошибка: деление на ноль!';
-				} else {
-					$result = $num1 / $num2;
-				}
-				break;
-			default:
-				$error = 'Ошибка: неизвестный оператор!';
-				break;
-		}
-	} else {
-		$error = 'Ошибка: переданы некорректные числа!';
-	}
-}
-?>
+<?php declare(strict_types=1); ?>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -58,43 +6,58 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Калькулятор</title>
-	<style>
-		body {
-			background-color: #fff0f5;
-		}
-	</style>
 </head>
 <body>
 
 <h1>Калькулятор</h1>
 
 <?php
-/*
-ЗАДАНИЕ 2
-- Если результат существует, выведите его
-*/
-if ($error !== '') {
-	echo '<p style="color: red; font-weight: bold;">' . htmlspecialchars($error, ENT_QUOTES, 'UTF-8') . '</p>';
-} elseif ($result !== null) {
-	echo '<p style="color: green; font-weight: bold;">Результат: ' . htmlspecialchars((string)$result, ENT_QUOTES, 'UTF-8') . '</p>';
+$num1 = null;
+$num2 = null;
+$operator = "+";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $num1 = (int)$_POST["num1"];
+    $num2 = (int)$_POST["num2"];
+    $operator = strip_tags($_POST["operator"]);
 }
+
+    if (!is_null($num1) && !is_null($num2)) {
+        if ($operator == "+") {
+            $result = $num1 + $num2;
+        }
+        if ($operator == "-") {
+            $result = $num1 - $num2;
+        }
+        if ($operator == "*") {
+            $result = $num1 * $num2;
+        }
+        if ($operator == "/") {
+            if ($num2 == 0){
+                $result = "На ноль делить нельзя <br>";
+            } else {
+                $result = $num1 / $num2;
+            }
+        }
+    }
+    echo $result . "<br>";
 ?>
 
-<form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8'); ?>" method="post">
+<form action="<?php echo $_SERVER['PHP_SELF']; ?>" method="post">
 
 <p><label for="num1">Число 1</label><br>
-<input type="text" name="num1" id="num1" value="<?=htmlspecialchars((string)$num1, ENT_QUOTES, 'UTF-8')?>" required></p>
+<input type="text" name="num1" id="num1" required value="<?=$num1?>"></p>
 
 <p><label for="operator">Оператор</label><br>
 <select name="operator" id="operator">
-    <option value="+" <?=$operator === '+' ? 'selected' : ''?>>+</option>
-    <option value="-" <?=$operator === '-' ? 'selected' : ''?>>-</option>
-    <option value="*" <?=$operator === '*' ? 'selected' : ''?>>*</option>
-    <option value="/" <?=$operator === '/' ? 'selected' : ''?>>/</option>
+    <option value="+" <?php if ($operator == "+") {echo "selected";}?> >+</option>
+    <option value="-" <?php if ($operator == "-") {echo "selected";}?>>-</option>
+    <option value="*" <?php if ($operator == "*") {echo "selected";}?>>*</option>
+    <option value="/" <?php if ($operator == "/") {echo "selected";}?>>/</option>
 </select></p>
 
 <p><label for="num2">Число 2</label><br>
-<input type="text" name="num2" id="num2" value="<?=htmlspecialchars((string)$num2, ENT_QUOTES, 'UTF-8')?>" required></p>
+<input type="text" name="num2" id="num2" required value="<?=$num2?>"></p>
 
 <button type="submit">Считать!</button>
 
@@ -102,4 +65,3 @@ if ($error !== '') {
 
 </body>
 </html>
-
