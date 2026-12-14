@@ -1,22 +1,17 @@
 <?php
 declare(strict_types=1);
 
-// Открываем сессию
 session_start();
 
 // Подключаем код для сохранения информации о странице в сессии
 include('savepage.inc.php');
 ?>
 <!doctype html>
-<html lang="ru">
+
+<html>
 <head>
 	<meta charset="utf-8">
 	<title>Страница 2</title>
-	<style>
-		body {
-			background-color: #fff0f5;
-		}
-	</style>
 </head>
 <body>
 
